@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voting System — Cast Your Vote</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <a href="#" class="header-brand">
+    <div class="header-emblem">V</div>
+    <div class="header-title">Official <span>E-Vote</span> · 2025</div>
+  </a>
+  <div class="header-right">
+    <span class="voter-badge" id="voterBadge">Voter: —</span>
+    <button class="btn-logout" id="logoutBtn">Exit</button>
+  </div>
+</header>
+
+<!-- MAIN VOTING PAGE -->
+<div id="mainVotePage">
+  <div class="vote-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-label">Official Ballot · Election 2025</div>
+          <h1 class="page-title">Cast Your Ballot</h1>
+        </div>
+        <div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <div class="progress-label" id="progressLabel">0 of 3 positions selected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Candidates rendered by JS -->
+    <div id="votingContainer"></div>
+
+    <!-- Submit Area -->
+    <div class="submit-area">
+      <div class="submit-info">
+        <strong>Ready to submit?</strong>
+        Review your selections above, then cast your final ballot.
+      </div>
+      <div class="submit-actions">
+        <button class="btn-outline" id="cancelVoteBtn">Cancel</button>
+        <button class="btn-gold" id="submitVoteBtn">Submit Ballot →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUCCESS PAGE (hidden initially) -->
+<div id="successPage" class="hidden">
+  <div class="success-page">
+    <div class="success-icon">✓</div>
+    <h2>Vote Successfully Cast!</h2>
+    <p>
+      Your vote has been recorded successfully and is now part of the official 
+      election tally. Thank you for participating in democracy.
+    </p>
+    <div class="receipt-card">
+      <div class="receipt-title">📄 Vote Receipt</div>
+      <div id="receiptRows"></div>
+    </div>
+    <a href="index.html">
+      <button class="btn-primary" style="max-width:260px;margin:0 auto">Return to Home</button>
+    </a>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-icon">🗳️</div>
+      <div>
+        <h3>Confirm Your Ballot</h3>
+        <p>Please review before submitting</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p>You are about to cast your <strong>final, irrevocable</strong> vote. Once submitted, your selections cannot be changed.</p>
+      <div class="modal-vote-summary" id="voteSummary"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" id="modalCancel">Go Back</button>
+      <button class="btn-gold" id="modalConfirm">Confirm &amp; Submit →</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voting System — Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══ ADMIN LOGIN ══ -->
+<div id="adminLogin" class="admin-login-page">
+  <div class="admin-login-card">
+    <div class="hero-seal">A</div>
+    <h2>Admin Access</h2>
+    <p>Enter the administrative password to access the election dashboard.</p>
+
+    <div class="alert" id="adminLoginAlert"></div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label for="adminPassword">Admin Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="off" />
+      </div>
+      <button type="submit" class="btn-primary">Access Dashboard →</button>
+    </form>
+
+    <a href="index.html" class="admin-link" style="color:rgba(255,255,255,0.3);margin-top:1.5rem;display:block;text-align:center;font-size:0.82rem;text-decoration:none;">
+      ← Back to Voter Login
+    </a>
+
+    <div style="margin-top:1.5rem;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;border:1px solid rgba(255,255,255,0.1);">
+      <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;text-align:center;">
+        Demo password: <code style="color:rgba(201,168,76,0.8);font-family:monospace;">admin123</code>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN DASHBOARD ══ -->
+<div id="adminDash" class="hidden">
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="header-brand">
+      <div class="header-emblem">A</div>
+      <div class="header-title">Admin <span>Dashboard</span></div>
+    </a>
+    <div class="header-right">
+      <button class="btn-logout" id="adminLogoutBtn">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="admin-page">
+
+    <!-- Dashboard header -->
+    <div class="admin-header">
+      <div class="admin-header-left">
+        <h2>Election Results Dashboard</h2>
+        <p>Real-time vote tallies and statistics</p>
+      </div>
+      <button class="btn-gold" onclick="renderAdminDashboard()">↻ Refresh</button>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card-label">Total Votes Cast</div>
+        <div class="stat-card-value gold" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Registered Voters</div>
+        <div class="stat-card-value" id="statRegistered">10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Voter Turnout</div>
+        <div class="stat-card-value" id="statTurnout">0%</div>
+      </div>
+    </div>
+
+    <!-- Results Cards -->
+    <div class="section-title">Vote Results by Position</div>
+    <div class="results-grid" id="resultCards"></div>
+
+    <!-- Charts -->
+    <div class="section-title">Vote Distribution Charts</div>
+
+    <div class="results-grid" style="margin-bottom:2.5rem">
+      <div class="chart-section">
+        <div style="font-weight:600;color:var(--navy);margin-bottom:1rem;font-size:0.9rem;">🏛️ President</div>
+        <div class="chart-container"><canvas id="chart-president"></canvas></div>
+      </div>
+      <div class="chart-section">
+        <div style="font-weight:600;color:var(--navy);margin-bottom:1rem;font-size:0.9rem;">⚖️ Vice President</div>
+        <div class="chart-container"><canvas id="chart-vicepresident"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-section" style="margin-bottom:2.5rem">
+      <div style="font-weight:600;color:var(--navy);margin-bottom:1rem;font-size:0.9rem;">📋 Secretary</div>
+      <div class="chart-container"><canvas id="chart-secretary"></canvas></div>
+    </div>
+
+    <!-- Voters Table -->
+    <div class="section-title">Voters Who Have Cast Ballots</div>
+    <div class="voters-table-wrap">
+      <table class="voters-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Voter ID</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="votersTableBody">
+          <tr><td colspan="3" style="text-align:center;color:var(--text-light);padding:2rem">No votes cast yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="section-title" style="color:var(--error)">Danger Zone</div>
+    <div class="danger-zone">
+      <h3>⚠ Reset Election Data</h3>
+      <p>
+        This will permanently delete all cast votes and voter records from this session. 
+        This action cannot be undone. Registered voter IDs will not be affected.
+      </p>
+      <button class="btn-danger" id="resetBtn">Reset All Election Data</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

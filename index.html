@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voting System — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="login-page">
+
+  <!-- Hero / Left Panel -->
+  <div class="login-hero">
+    <div class="hero-seal">V</div>
+    <div class="hero-label">Official Election Portal · 2025</div>
+    <h1 class="hero-heading">
+      Your Voice.<br>
+      Your <em>Vote</em>.<br>
+      Your Future.
+    </h1>
+    <p class="hero-desc">
+      Cast your ballot securely through our official online voting system. 
+      All votes are encrypted and stored with complete integrity.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong id="heroRegistered">10</strong>
+        <span>Registered</span>
+      </div>
+      <div class="hero-stat">
+        <strong id="heroVoted">—</strong>
+        <span>Votes Cast</span>
+      </div>
+      <div class="hero-stat">
+        <strong>3</strong>
+        <span>Positions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form / Right Panel -->
+  <div class="login-form-side">
+    <div class="login-card">
+      <div class="login-card-header">
+        <h2>Voter Sign In</h2>
+        <p>Enter your registered Voter ID to proceed to the ballot.</p>
+      </div>
+
+      <div class="alert" id="loginAlert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="voterId">Voter ID</label>
+          <input
+            type="text"
+            id="voterId"
+            name="voterId"
+            placeholder="e.g. V001"
+            autocomplete="off"
+            autocapitalize="characters"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-primary">Access Ballot →</button>
+      </form>
+
+      <div class="demo-hint">
+        <p>Demo Voter IDs (click to fill)</p>
+        <span class="demo-id" data-id="V001">V001</span>
+        <span class="demo-id" data-id="V002">V002</span>
+        <span class="demo-id" data-id="V003">V003</span>
+        <span class="demo-id" data-id="V004">V004</span>
+        <span class="demo-id" data-id="V005">V005</span>
+      </div>
+
+      <a href="admin.html" class="admin-link">⚙ Admin Dashboard</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Update hero stats dynamically
+  document.addEventListener('DOMContentLoaded', function() {
+    const voted      = JSON.parse(localStorage.getItem('evs_voted_voters') || '[]');
+    const registered = JSON.parse(localStorage.getItem('evs_registered_voters') || '["V001","V002","V003","V004","V005","V006","V007","V008","V009","V010"]');
+    document.getElementById('heroVoted').textContent      = voted.length;
+    document.getElementById('heroRegistered').textContent = registered.length;
+  });
+</script>
+</body>
+</html>
